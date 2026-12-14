@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Magic Form Filler",
-  "version": "1.0",
-  "description": "Store and fill form data with presets.",
+  "version": "1.1.0",
+  "description": "Store, edit, and fill form data with smart presets.",
   "permissions": [
     "storage",
     "activeTab",
-    "scripting"
+    "scripting",
+    "contextMenus"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -30,5 +31,28 @@
   ],
   "background": {
     "service_worker": "background.js"
+  },
+  "commands": {
+    "fake-fill": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Fake fill form on active page"
+    },
+    "fill-default-preset": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Fill default preset for active page"
+    },
+    "clear-form": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Clear form on active page"
+    }
   }
 }

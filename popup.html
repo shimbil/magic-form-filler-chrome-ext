@@ -1,136 +1,349 @@
 <!DOCTYPE html>
+<!-- ==========================================================================
+     Magic Form Filler - Browser Action Popup
+     Matched 1:1 to Magic Mail Thunderbird Addon UI.
+     Developer: Al Shimbil Khan <shimbilmax@gmail.com> | +8801516711976
+     ========================================================================== -->
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic Form Filler</title>
-    <link rel="stylesheet" href="popup.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Form Filler</title>
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="popup.css">
 </head>
 
-<body>
-    <div class="app-container">
-        <header class="app-header">
-            <div class="header-top">
-                <div class="brand">
-                    <div class="logo-icon">✨</div>
-                    <h1>Magic Filler</h1>
-                </div>
-                <div class="header-controls">
-                    <button id="lang-toggle" class="icon-toggle lang-btn" title="Switch Language">
-                        <span class="lang-text">EN</span>
-                    </button>
-                    <button id="theme-toggle" class="icon-toggle" title="Toggle Theme">
-                        <!-- Sun Icon (for dark mode) -->
-                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <!-- Moon Icon (for light mode) -->
-                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" style="display: none;">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </button>
-                    <button id="settings-toggle" class="icon-toggle" title="Settings">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path
-                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
-                            </path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <p class="subtitle" data-i18n="subtitle">Smart Form Presets</p>
-        </header>
+<body data-theme="light">
+  <div class="magicmail-app">
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <img src="icon.png" alt="Magic Form Filler" class="brand-icon">
+        <div class="brand-titles">
+          <div class="brand-name">Magic <span>Filler</span></div>
+          <div class="brand-tagline" data-i18n="subtitle">Smart Form Presets</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-icon lang-btn" id="lang-toggle" title="Switch Language">
+          <span class="lang-text">EN</span>
+        </button>
+        <button type="button" class="btn-icon" id="theme-toggle" title="Toggle Light / Dark Mode">
+          <span id="themeToggleIcon">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="btn-icon" id="settings-toggle" title="Settings">
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-        <div id="settings-panel" class="settings-panel" style="display: none;">
-            <div class="settings-label" data-i18n="dataManagement">Data Management</div>
-            <div class="settings-actions">
-                <button id="export-btn" class="settings-btn" data-i18n-title="exportTitle" title="Export Presets">
-                    <!-- Export (Download) -->
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="17 8 12 3 7 8"></polyline>
-                        <line x1="12" y1="3" x2="12" y2="15"></line>
-                    </svg>
-                    <span data-i18n="export">Export</span>
-                </button>
-                <button id="import-btn" class="settings-btn" data-i18n-title="importTitle" title="Import Presets">
-                    <!-- Import (Upload) -->
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span data-i18n="import">Import</span>
-                </button>
-                <input type="file" id="import-file" accept=".json" style="display: none;">
-            </div>
+    <main class="app-body popup-body">
+      <div id="popupAlert" class="alert hidden" role="alert"></div>
 
-            <div class="settings-label" style="margin-top: 1rem;" data-i18n="developer">Developer</div>
-            <div class="developer-info">
-                <div class="dev-item">
-                    <span class="dev-label" data-i18n="devName">Name</span>: Al Shimbil Khan
-                </div>
-                <div class="dev-item">
-                    <span class="dev-label" data-i18n="devPhone">Phone</span>: <a href="tel:+8801516711976">+88
-                        01516711976</a>
-                </div>
-                <div class="dev-item">
-                    <span class="dev-label" data-i18n="devEmail">Email</span>: <a
-                        href="mailto:shimbilmax@gmail.com">shimbilmax@gmail.com</a>
-                </div>
+      <!-- Main Presets View -->
+      <div id="main-view" class="popup-view">
+        <!-- Collapsible Creation & Quick Actions Card -->
+        <div class="card creation-card">
+          <div class="creation-compact-bar">
+            <button type="button" id="toggle-create-btn" class="btn-ghost btn-sm creation-toggle-btn"
+              aria-expanded="false">
+              <svg class="icon-svg icon-svg-sm creation-chevron" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <span data-i18n="newPresetBtn">New Preset</span>
+            </button>
+            <div class="creation-quick-actions">
+              <button type="button" id="fake-fill-btn" class="btn-secondary btn-sm quick-util-btn"
+                data-i18n-title="fakeFillTitle" title="Fake Fill Form">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+                <span data-i18n="fakeBtnShort">Fake</span>
+              </button>
+              <button type="button" id="clear-form-btn" class="btn-secondary btn-sm quick-util-btn"
+                data-i18n-title="clearFormTitle" title="Clear Form">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                </svg>
+                <span data-i18n="clearBtnShort">Clear</span>
+              </button>
             </div>
+          </div>
+          <div id="creation-body" class="creation-body hidden">
+            <div class="creation-row">
+              <input type="text" id="preset-name" data-i18n-placeholder="inputPlaceholder"
+                placeholder="Name your preset..." autocomplete="off">
+              <button type="button" id="save-btn" class="btn-primary btn-sm creation-save-btn" data-i18n-title="saveBtn"
+                title="Save Preset">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span data-i18n="saveShort">Save</span>
+              </button>
+            </div>
+            <div class="creation-scope-row">
+              <span class="scope-label" data-i18n="saveScopeLabel">Scope:</span>
+              <div class="segmented-switch" role="tablist" aria-label="Preset Scope">
+                <button type="button" class="seg-btn active" id="scopeSiteBtn" data-scope="site" role="tab">Site</button>
+                <button type="button" class="seg-btn" id="scopeGlobalBtn" data-scope="global" role="tab">Global</button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="creation-panel">
-            <div class="input-group">
-                <input type="text" id="preset-name" data-i18n-placeholder="inputPlaceholder"
-                    placeholder="Name your preset..." autocomplete="off">
-                <button id="save-btn" class="icon-btn primary-btn" data-i18n-title="saveBtn" title="Save Preset">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                        <polyline points="7 3 7 8 15 8"></polyline>
-                    </svg>
-                </button>
-                <button id="fake-fill-btn" class="icon-btn secondary-btn" title="Fake Fill">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                    </svg>
-                </button>
+        <!-- Presets List Card -->
+        <div class="card" id="presets-card">
+          <div class="card-title-row">
+            <div class="card-title">
+              <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span data-i18n="yourPresets">Your Presets</span>
+              <span id="currentSitePill" class="site-host-pill hidden"></span>
             </div>
+            <span class="badge badge-primary" id="presetsCountBadge">0</span>
+          </div>
+          <div class="preset-search-wrap">
+            <svg class="icon-svg icon-svg-sm preset-search-icon" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="preset-search" class="preset-search-input"
+              data-i18n-placeholder="searchPlaceholder" placeholder="Search presets..." autocomplete="off">
+            <button type="button" id="clear-search-btn" class="btn-icon btn-sm search-clear-btn hidden" title="Clear search">×</button>
+          </div>
+          <div id="presets-list" class="presets-list"></div>
+        </div>
+      </div>
+
+      <!-- Settings & Developer View -->
+      <div id="settings-panel" class="popup-view hidden">
+        <div class="settings-nav-bar">
+          <button type="button" class="btn-ghost btn-sm settings-back-btn" id="settingsBackBtn">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span data-i18n="backToPresets">Back to Presets</span>
+          </button>
+        </div>
+        <!-- Preferences Card -->
+        <div class="card">
+          <div class="card-title">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span data-i18n="preferences">Preferences</span>
+          </div>
+          <div class="setting-list">
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3 data-i18n="excludePasswordsTitle">Exclude Password Fields</h3>
+                <p data-i18n="excludePasswordsDesc">Skip password inputs when saving or updating presets.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-exclude-passwords">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3 data-i18n="autoFillLoadTitle">Auto-Fill on Page Load</h3>
+                <p data-i18n="autoFillLoadDesc">Automatically fill a site's default preset when opened.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-autofill-load">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3 data-i18n="contextMenuTitle">Right-Click Context Menu</h3>
+                <p data-i18n="contextMenuDesc">Show presets, Fake Fill, and Clear Form on right-click.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-context-menu">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3 data-i18n="contentEditableTitle">Rich Text Editors</h3>
+                <p data-i18n="contentEditableDesc">Capture and fill contenteditable fields alongside inputs.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-contenteditable">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
         </div>
 
-        <main class="presets-area">
-            <div class="section-label" data-i18n="yourPresets">Your Presets</div>
-            <div id="presets-list" class="presets-list">
-                <!-- Presets injected here -->
+        <!-- Shortcuts Card -->
+        <div class="card">
+          <div class="card-title">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2" ry="2" />
+              <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+            </svg>
+            <span data-i18n="shortcuts">Keyboard Shortcuts</span>
+          </div>
+          <div class="shortcut-list">
+            <div class="shortcut-row">
+              <span data-i18n="shortcutFake">Fake Fill</span>
+              <kbd class="kbd-pill">Ctrl+Shift+F</kbd>
             </div>
-        </main>
+            <div class="shortcut-row">
+              <span data-i18n="shortcutDefault">Fill Default Preset</span>
+              <kbd class="kbd-pill">Ctrl+Shift+Y</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span data-i18n="shortcutClear">Clear Form</span>
+              <kbd class="kbd-pill">Ctrl+Shift+X</kbd>
+            </div>
+          </div>
+        </div>
 
-        <footer class="app-footer">
-            <div class="footer-actions">
-                <div id="toast-container" class="toast-container"></div>
+        <div class="card">
+          <div class="card-title">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span data-i18n="dataManagement">Data Management</span>
+          </div>
+          <div class="settings-actions">
+            <button type="button" id="export-btn" class="btn-secondary" data-i18n-title="exportTitle"
+              title="Export Presets">
+              <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span data-i18n="export">Export</span>
+            </button>
+            <button type="button" id="import-btn" class="btn-secondary" data-i18n-title="importTitle"
+              title="Import Presets">
+              <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="import">Import</span>
+            </button>
+            <input type="file" id="import-file" accept=".json" class="hidden">
+          </div>
+        </div>
+
+        <div class="developer-card">
+          <div class="developer-card-header">
+            <div class="developer-identity">
+              <div class="developer-monogram" aria-hidden="true">SK</div>
+              <div class="developer-meta">
+                <div class="developer-name-row">
+                  <span class="developer-fullname">Al Shimbil Khan</span>
+                  <span class="developer-role-badge" data-i18n="developer">Developer</span>
+                </div>
+                <div class="developer-tagline">Magic Filler &bull; Smart Form Presets</div>
+              </div>
             </div>
-            <script src="popup.js"></script>
-        </footer>
-    </div>
+            <span class="developer-version-pill">v1.0</span>
+          </div>
+
+          <div class="developer-contact-grid">
+            <a href="mailto:shimbilmax@gmail.com" class="dev-contact-tile" title="Send Email to shimbilmax@gmail.com">
+              <span class="dev-contact-icon">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <span class="dev-contact-text">
+                <span class="dev-contact-label" data-i18n="devEmail">Email</span>
+                <span class="dev-contact-value">shimbilmax@gmail.com</span>
+              </span>
+            </a>
+            <a href="tel:+8801516711976" class="dev-contact-tile" title="Call or WhatsApp +8801516711976">
+              <span class="dev-contact-icon">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <span class="dev-contact-text">
+                <span class="dev-contact-label" data-i18n="devPhone">Phone</span>
+                <span class="dev-contact-value">+8801516711976</span>
+              </span>
+            </a>
+            <a href="https://webspl.com" target="_blank" rel="noopener noreferrer" class="dev-contact-tile"
+              title="Visit webspl.com">
+              <span class="dev-contact-icon">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </span>
+              <span class="dev-contact-text">
+                <span class="dev-contact-label">Website</span>
+                <span class="dev-contact-value">webspl.com</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="developer-support-strip">
+            <div class="support-strip-left">
+              <span class="support-heart-badge" aria-hidden="true">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </span>
+              <div class="support-meta">
+                <span class="support-title">Happy Using? Support My Project</span>
+                <span class="support-desc">Help fund updates, improvements &amp; maintenance</span>
+              </div>
+            </div>
+            <div class="support-strip-right">
+              <span class="support-method-pill">bKash (Personal)</span>
+              <span class="support-number">01516711976</span>
+              <button type="button" class="support-copy-btn" data-copy="01516711976" data-copy-label="bKash number"
+                title="Copy bKash Personal number">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="popup-footer">
+      <span class="developer-info">By Al Shimbil Khan</span>
+      <button type="button" class="footer-link" id="footerToggleBtn">Settings</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
 </body>
 
 </html>
